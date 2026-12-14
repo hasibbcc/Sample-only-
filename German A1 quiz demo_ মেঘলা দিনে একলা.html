@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>German A1 quiz demo: মেঘলা দিনে একলা</title>
+<meta name="claude:search" content="A playable German A1 quiz demo for Bangla-speaking beginners, based on a weather news story (Lesson 3.8). Ten short quizzes from easy to challenging with Bangla explanations, listening questions and a wipe-the-fog picture game. Looks like a language-learning app prototype.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eff3;--card:#fff;--ink:#14233a;--mute:#5a6b7d;--line:#cfdae3;--blue:#1f6fa5;--yel:#f2b705;--ok:#1d7a46;--okb:#dff3e7;--no:#b3261e;--nob:#fbe4e2;--fog:#9fb2c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1823;--card:#172636;--ink:#e8eef3;--mute:#9db0c0;--line:#2b3f52;--blue:#5db0e8;--ok:#6fd49a;--okb:#143827;--no:#ff9a92;--nob:#40201e;--fog:#6c8294}}
+:root[data-theme="dark"]{--bg:#0e1823;--card:#172636;--ink:#e8eef3;--mute:#9db0c0;--line:#2b3f52;--blue:#5db0e8;--ok:#6fd49a;--okb:#143827;--no:#ff9a92;--nob:#40201e;--fog:#6c8294}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans Bengali',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px;border-top:6px solid var(--yel)}
+h1{font:600 28px/1.25 Fraunces,Georgia,serif;margin:14px 0 6px}
+.sub{color:var(--mute);margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;min-height:44px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}
+.tabs button{text-align:left;font-size:14px;line-height:1.35}
+.tabs small{display:block;color:var(--mute)}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button.on small{color:#e3f0f9}
+.lang button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.note{background:var(--card);border-left:5px solid var(--blue);border-radius:12px;padding:16px 18px;margin:8px 0 16px}
+.note h2{font:600 22px Fraunces,Georgia,serif;margin:0 0 2px}
+.note p{margin:2px 0 8px}.note b{display:block;margin-top:8px}
+.q{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.cnt{color:var(--mute);font-size:14px}
+.pr{font-size:18px;margin:4px 0 12px}
+.pic{position:relative;height:150px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:76px;overflow:hidden;margin-bottom:12px}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-size:17px}
+.opts button.ok{background:var(--okb);border-color:var(--ok)}
+.opts button.no{background:var(--nob);border-color:var(--no)}
+.say{font:600 22px Fraunces,Georgia,serif;margin:6px 0 12px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:space-between}
+.res{text-align:center;padding:22px 8px}.res .big{font:600 40px Fraunces,Georgia,serif}
+.foot{color:var(--mute);font-size:14px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>German A1 quiz demo: মেঘলা দিনে একলা</h1>
+<p class="sub">Lesson 3.8. Playable prototype for Bangla-speaking beginners. Pictures are placeholder icons; audio uses your device’s German voice; scores are not saved.</p>
+<div class="row lang" id="lang"><span class="cnt">Design notes:</span><button data-l="en" class="on">English</button><button data-l="bn">বাংলা</button></div>
+<div class="tabs" id="tabs"></div>
+<div id="note"></div>
+<div id="quiz"></div>
+<p class="foot">Prototype: a sample of the design, not all vocabulary. Words, articles and plurals follow the lesson vocabulary list.</p>
+</main>
+<script>
+var W='wipe',L='listen',C='ch';
+var Z=[
+{t:'ঝাপসা জানালা',lv:'Easy',g:'Foggy window',w:'der Nebel, das Gewitter, der Regenbogen, der Schnee',
+en:['Recognise core weather nouns from pictures, then hear them.','Wiping the glass makes the learner curious before answering.'],
+bn:['ছবি দেখে আবহাওয়ার মূল শব্দ চেনা, তারপর শব্দটি শোনা।','কাচ মোছার কৌতূহল শিক্ষার্থীকে উত্তর দেওয়ার আগেই সক্রিয় করে।'],
+q:[[W,'🌫','der Nebel',['der Blitz','der Regen'],'der Nebel = কুয়াশা। der Blitz হলো বজ্রপাত, der Regen হলো বৃষ্টি।'],
+[W,'⛈','das Gewitter',['der Schnee','der Wind'],'das Gewitter = বজ্রঝড়। এটি das-শব্দ।'],
+[W,'🌈','der Regenbogen',['die Sonne','die Wolke'],'der Regenbogen = রংধনু।'],
+[W,'❄️','der Schnee',['der Regen','das Eis'],'der Schnee = তুষার। das Eis মানে বরফ।']]},
+{t:'ঋতুর চাকা',lv:'Easy',g:'Season wheel',w:'der Frühling, der Sommer, der Herbst, der Winter, die Tulpe, die Sonnenblume, das Blatt, der Weihnachtsmarkt',
+en:['Link each season to what you see in it.','Pictures tied to the story’s season tour make the four seasons stick.'],
+bn:['প্রতিটি ঋতুকে তার ফুল, পাতা বা উৎসবের সঙ্গে মেলানো।','গল্পের ঋতু-ভ্রমণের ছবির সঙ্গে শব্দ জুড়লে মনে থাকে সহজে।'],
+q:[[C,'🌷 die Tulpe','কোন ঋতু?','der Frühling',['der Sommer','der Herbst'],'die Tulpe (টিউলিপ) ফোটে der Frühling-এ, অর্থাৎ বসন্তকালে।'],
+[C,'🌻 die Sonnenblume','কোন ঋতু?','der Sommer',['der Winter','der Frühling'],'die Sonnenblume (সূর্যমুখী) গ্রীষ্মকালের ফুল: der Sommer।'],
+[C,'🍂 bunte Blätter','কোন ঋতু?','der Herbst',['der Winter','der Frühling'],'রঙিন পাতা (bunte Blätter) আসে der Herbst-এ, অর্থাৎ শরতে।'],
+[C,'🎄 der Weihnachtsmarkt','কোন ঋতু?','der Winter',['der Sommer','der Herbst'],'der Weihnachtsmarkt বড়দিনের বাজার, শীতকাল: der Winter।']]},
+{t:'স্টুডিও কন্ট্রোল রুম',lv:'Medium',g:'Weather control room',w:'regnen, schneien, scheinen, kalt, die Sonne, der Regen, der Schnee',
+en:['Listen to a short report, then set the studio weather.','Hearing a full sentence and acting on it trains listening, not just word matching.'],
+bn:['ছোট খবর শুনে স্টুডিওর আবহাওয়া ঠিক করা।','পুরো বাক্য শুনে সিদ্ধান্ত নিলে শোনার দক্ষতা তৈরি হয়।'],
+q:[[L,'Es regnet hier.','কী আবহাওয়া?','🌧 der Regen',['☀️ die Sonne','❄️ der Schnee'],'regnet আসে regnen (বৃষ্টি হওয়া) থেকে, তাই der Regen।'],
+[L,'Es schneit.','কী আবহাওয়া?','❄️ der Schnee',['🌧 der Regen','☀️ die Sonne'],'schneit আসে schneien থেকে, অর্থাৎ তুষারপাত।'],
+[L,'Hinten scheint die Sonne.','কী আবহাওয়া?','☀️ die Sonne',['🌧 der Regen','🌫 der Nebel'],'scheint = আলো ছড়াচ্ছে। এখানে die Sonne আলো দিচ্ছে।'],
+[L,'Es ist sehr kalt.','কেমন আবহাওয়া?','🥶 kalt',['🔥 heiß','🌤 warm'],'kalt = ঠান্ডা। sehr = খুব।']]},
+{t:'কম্পাস রিপোর্টার',lv:'Medium',g:'Compass reporter',w:'der Norden, der Süden, der Osten, der Westen, liegen',
+en:['Hear where a place is and tap the compass direction.','Directions become a map in the head, tied to real German places.'],
+bn:['জায়গার অবস্থান শুনে কম্পাসে সঠিক দিক বেছে নেওয়া।','সত্যিকারের জার্মান শহরের সঙ্গে দিক শিখলে মনে থাকে।'],
+q:[[L,'Bayern liegt im Süden.','Bayern কোন দিকে?','der Süden',['der Norden','der Osten'],'Bayern liegt im Süden: বায়ার্ন দক্ষিণে। im = in + dem।'],
+[L,'Im Osten liegt Berlin.','Berlin কোন দিকে?','der Osten',['der Westen','der Süden'],'Im Osten = পূর্বে। der Osten মানে পূর্ব।'],
+[L,'Im Westen liegt Köln.','Köln কোন দিকে?','der Westen',['der Osten','der Norden'],'Im Westen = পশ্চিমে। der Westen মানে পশ্চিম।'],
+[C,'Kiel (Schleswig-Holstein)','Kiel কোন দিকে? (খবরে সেখানে খুব ঠান্ডা আর তুষারপাত)','der Norden',['der Süden','der Westen'],'Schleswig-Holstein ও Kiel জার্মানির উত্তরে: der Norden।']]},
+{t:'আকাশ কোথায়?',lv:'Medium',g:'Where is Akash?',w:'vor, neben, am, im, der Bahnhof, die Brücke',
+en:['Choose the right little word for where Akash stands (Dativ, one idea only).','Location phrases from the story are learned as whole chunks.'],
+bn:['আকাশ কোথায় দাঁড়িয়ে আছেন, তা বোঝাতে সঠিক ছোট শব্দ বাছা (Dativ, শুধু একটি ধারণা)।','গল্পের অবস্থান-বাক্যগুলো পুরো খণ্ড হিসেবে শেখা হয়।'],
+q:[[C,'Ich bin jetzt vor ___ Bahnhof Berlin.','ফাঁকা জায়গায় কী বসবে?','dem',['der','die'],'der Bahnhof পুংলিঙ্গ। vor-এর পরে Dativ হয়, তাই der → dem।'],
+[C,'Bayern liegt ___ Süden.','ফাঁকা জায়গায় কী বসবে?','im',['am','zu'],'in + dem = im। দক্ষিণে অবস্থান বোঝাতে im Süden।'],
+[C,'am = ?','am কীসের সংক্ষেপ?','an + dem',['in + dem','vor + dem'],'an + dem = am, যেমন am Bahnhof (স্টেশনে)।'],
+[C,'Ich bin jetzt neben ___ Oberbaumbrücke.','ফাঁকা জায়গায় কী বসবে?','der',['dem','die'],'die Brücke স্ত্রীলিঙ্গ, Dativ-এ die → der। গল্পে neben der Oberbaumbrücke আছে।']]},
+{t:'আশার যত্ন-কার্ড',lv:'Medium',g:'Care cards',w:'Gute Besserung, Bitte machen Sie eine Pause, Keine Sorge, Unsere Reise geht weiter',
+en:['Pick the kind phrase that fits the situation.','Real-life phrases (Sie form) are best learned with the feeling they carry.'],
+bn:['পরিস্থিতি অনুযায়ী সঠিক দয়ালু বাক্য বেছে নেওয়া।','বাস্তব জীবনের বাক্য (Sie রূপ) অনুভূতির সঙ্গে শিখলে মনে থাকে।'],
+q:[[C,'🤒 আকাশ অসুস্থ বোধ করছেন।','আশা কী বলবেন?','Gute Besserung!',['Keine Sorge!','Vielen Dank!'],'Gute Besserung! = দ্রুত সুস্থ হয়ে উঠুন!'],
+[C,'⏸ আশা চান আকাশ একটু বিরতি নিন।','আশা কী বলবেন?','Bitte machen Sie eine Pause!',['Wo sind Sie gerade?','Unsere Reise geht weiter!'],'die Pause = বিরতি। Sie দিয়ে ভদ্র অনুরোধ।'],
+[C,'😌 আকাশ আশাকে বলতে চান: চিন্তা করবেন না।','আকাশ কী বলবেন?','Keine Sorge!',['Gute Besserung!','Hier regnet es.'],'die Sorge = চিন্তা। Keine Sorge! = চিন্তা করবেন না!'],
+[C,'🧭 যাত্রা থামবে না।','কোন বাক্যটি মেলে?','Unsere Reise geht weiter!',['Keine Sorge!','Bitte machen Sie eine Pause!'],'die Reise = যাত্রা। weiter = সামনে চলতে থাকা।']]},
+{t:'আর্টিকেল এক্সপ্রেস',lv:'Medium',g:'Article express',w:'der Nebel, das Gewitter, die Sonne, das Blatt, der Berg',
+en:['Send each noun to the right article station, then pick the plural.','Learning the article together with the noun is the core A1 habit.'],
+bn:['প্রতিটি বিশেষ্যের জন্য সঠিক আর্টিকেল ও বহুবচন বাছা।','বিশেষ্যের সঙ্গে আর্টিকেল শেখাই A1-এর মূল অভ্যাস।'],
+q:[[C,'___ Nebel','সঠিক আর্টিকেল কোনটি?','der',['die','das'],'der Nebel = কুয়াশা।'],
+[C,'___ Gewitter','সঠিক আর্টিকেল কোনটি?','das',['der','die'],'das Gewitter = বজ্রঝড়।'],
+[C,'___ Sonne','সঠিক আর্টিকেল কোনটি?','die',['der','das'],'die Sonne = সূর্য।'],
+[C,'das Blatt (পাতা)','বহুবচন কোনটি?','die Blätter',['die Blatts','die Blatten'],'das Blatt → die Blätter (a → ä)।'],
+[C,'der Berg (পাহাড়)','বহুবচন কোনটি?','die Berge',['die Bergen','die Berger'],'der Berg → die Berge।']]},
+{t:'ফোরকাস্ট অ্যালবাম',lv:'Revision',g:'Memory album',w:'der Wasserfall, der See, bewölkt, kühl, golden',
+en:['Revision of words that are easy to forget.','Recalling meaning after a gap strengthens long-term memory.'],
+bn:['সহজে ভুলে যাওয়া শব্দের পুনরাবৃত্তি।','কিছুক্ষণ পর অর্থ মনে করলে দীর্ঘমেয়াদি স্মৃতি মজবুত হয়।'],
+q:[[C,'der Wasserfall','অর্থ কী?','জলপ্রপাত',['হ্রদ','পাহাড়'],'der Wasserfall = জলপ্রপাত। Wasser আর Fall মিলে শব্দটি।'],
+[C,'der See','অর্থ কী?','হ্রদ',['নদী','সমুদ্র'],'der See = হ্রদ।'],
+[C,'bewölkt','অর্থ কী?','মেঘলা',['রৌদ্রোজ্জ্বল','ঠান্ডা'],'bewölkt = মেঘলা।'],
+[C,'kühl','অর্থ কী?','শীতল',['গরম','সুন্দর'],'kühl = শীতল।'],
+[C,'golden','অর্থ কী?','সোনালি',['লাল','হলদে'],'golden = সোনালি। rot লাল, gelb হলদে।']]},
+{t:'টেলিপ্রম্পটার',lv:'Challenging',g:'Teleprompter',w:'regnen, scheinen, schön, sehen',
+en:['Complete the news script with the right word form.','Applying words inside a full sentence is a real step up from recognition.'],
+bn:['খবরের স্ক্রিপ্টে সঠিক শব্দরূপ বসিয়ে বাক্য সম্পূর্ণ করা।','পুরো বাক্যে শব্দ ব্যবহার করা চেনার চেয়ে এক ধাপ কঠিন।'],
+q:[[C,'Es ___ hier.','ফাঁকা জায়গায় কী বসবে?','regnet',['regnen','regne'],'es-এর সঙ্গে regnet: Es regnet hier।'],
+[C,'Hinten ___ die Sonne.','ফাঁকা জায়গায় কী বসবে?','scheint',['scheinen','schein'],'die Sonne একবচন, তাই scheint।'],
+[C,'Im Süden ist das Wetter sehr ___.','ফাঁকা জায়গায় কী বসবে?','schön',['regnet','Berg'],'sehr schön = খুব সুন্দর। এখানে বিশেষণ দরকার।'],
+[C,'Wir ___ auch einen Regenbogen.','ফাঁকা জায়গায় কী বসবে?','sehen',['sieht','sehe'],'wir-এর সঙ্গে sehen: Wir sehen।']]},
+{t:'ভুল খবর ধরুন',lv:'Challenging',g:'Spot the false report',w:'der Süden, der Westen, regnen, schneien, liegen',
+en:['Find the one false sentence in each news bulletin.','Checking facts against the story makes the learner use meaning, not guess.'],
+bn:['প্রতিটি খবরে একটি ভুল বাক্য খুঁজে বের করা।','গল্পের তথ্যের সঙ্গে মিলিয়ে দেখলে শিক্ষার্থী অর্থ ব্যবহার করে।'],
+q:[[C,'🕵️ কোন বাক্যটি ভুল?','খবরের তথ্য মনে করুন।','Bayern liegt im Norden.',['Bayern liegt im Süden.','Im Osten liegt Berlin.'],'Bayern দক্ষিণে: im Süden। তাই im Norden ভুল।'],
+[C,'🕵️ কোন বাক্যটি ভুল?','খবরের তথ্য মনে করুন।','Im Westen liegt Berlin.',['Im Westen liegt Köln.','Hinten scheint die Sonne.'],'Berlin পূর্বে (im Osten), Köln পশ্চিমে (im Westen)।'],
+[C,'🕵️ কোন বাক্যটি ভুল?','আকাশ বার্লিন স্টেশনে ছিলেন।','Es schneit vor dem Bahnhof Berlin.',['Es regnet hier.','Ich bin jetzt vor dem Bahnhof Berlin.'],'বার্লিনে বৃষ্টি হচ্ছিল (Es regnet), তুষারপাত নয়।']]}
+];
+var cur=0,qi=0,sc=0,done=false,lang='en',showTxt=false,qs=[];
+function $(i){return document.getElementById(i)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function tabs(){$('tabs').innerHTML=Z.map(function(z,i){return '<button data-i="'+i+'" class="'+(i==cur?'on':'')+'">'+(i+1)+'. '+z.t+'<small>'+z.lv+' · '+z.g+'</small></button>'}).join('')}
+function note(){var z=Z[cur],n=lang=='en'?z.en:z.bn,a=lang=='en'?['What it teaches','Why it works']:['কী শেখায়','কেন কাজ করে'];
+$('note').innerHTML='<div class="note"><h2>'+z.g+' (E'+('0'+(cur+1)).slice(-2)+')</h2><p class="cnt">'+z.lv+'</p><b>'+a[0]+'</b><p>'+n[0]+'</p><b>'+a[1]+'</b><p>'+n[1]+'</p><b>Words</b><p>'+z.w+'</p></div>'}
+function start(i){cur=i;qi=0;sc=0;qs=Z[i].q;tabs();note();show()}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+done=false;var el=$('quiz');
+if(qi>=qs.length){var p=sc/qs.length;el.innerHTML='<div class="q res"><div class="big">'+sc+' / '+qs.length+'</div><p>'+(p==1?'সাবাশ, হিরো! সব সঠিক।':p>=.5?'ভালো হয়েছে! আবার চেষ্টা করলে আরও ভালো হবে।':'চিন্তা নেই, আবার চেষ্টা করুন।')+'</p><div class="row" style="justify-content:center"><button id="again">আবার খেলুন</button>'+(cur<Z.length-1?'<button id="next">পরের কুইজ</button>':'')+'</div></div>';
+$('again').onclick=function(){start(cur)};var nx=$('next');if(nx)nx.onclick=function(){start(cur+1)};return}
+var q=qs[qi],k=q[0],h='<div class="q"><div class="cnt">প্রশ্ন '+(qi+1)+' / '+qs.length+'</div>',pr,s,opts,ans;
+if(k==W){pr='আঙুল দিয়ে কাচ মুছুন, তারপর সঠিক শব্দ বেছে নিন।';ans=q[2];opts=[q[2]].concat(q[3]);h+='<div class="pr">'+pr+'</div><div class="pic">'+q[1]+'<canvas id="fog"></canvas></div>'}
+else if(k==L){pr=q[2];ans=q[3];opts=[q[3]].concat(q[4]);h+='<div class="pr">শুনুন: '+pr+'</div><div class="row"><button id="spk">🔊 শুনুন</button><button id="txt">লেখা দেখুন</button></div><div class="say" id="say" style="margin-top:10px">'+(showTxt?esc(q[1]):'')+'</div>'}
+else{pr=q[2];ans=q[3];opts=[q[3]].concat(q[4]);h+='<div class="say">'+esc(q[1])+'</div><div class="pr">'+pr+'</div>'}
+h+='<div class="opts" id="opts">'+shuf(opts).map(function(o){return '<button data-o="'+esc(o).replace(/"/g,'&quot;')+'">'+esc(o)+'</button>'}).join('')+'</div><div id="fb"></div><div class="bar"><button id="pres">উত্তর দেখান (presenter)</button><button id="nx" style="display:none">'+(qi<qs.length-1?'পরের প্রশ্ন':'ফল দেখুন')+'</button></div></div>';
+el.innerHTML=h;
+function fin(pick){if(done)return;done=true;var bs=$('opts').children,good=pick===ans;
+for(var i=0;i<bs.length;i++){var v=bs[i].getAttribute('data-o');v=v.replace(/&amp;/g,'&').replace(/&lt;/g,'<');if(v===ans)bs[i].className='ok';else if(v===pick)bs[i].className='no';bs[i].disabled=true}
+if(pick!==null&&good)sc++;
+$('fb').innerHTML='<div class="fb '+(pick===null?'':good?'ok':'no')+'"><b>'+(pick===null?'উত্তর:':good?'ঠিক! আশা বলছেন: সাবাশ, হিরো!':'প্রায় হয়েছে! আকাশ বলছেন: আবার চেষ্টা করবেন।')+'</b><br>'+q[q.length-1]+'</div>';
+$('nx').style.display='';var f=$('fog');if(f){f.style.transition='opacity .4s';f.style.opacity=0}
+if(k==W||k==L)speak(k==W?q[2]:q[1])}
+$('opts').onclick=function(e){var b=e.target.closest('button');if(b&&!done)fin(b.getAttribute('data-o').replace(/&amp;/g,'&').replace(/&lt;/g,'<'))};
+$('pres').onclick=function(){fin(null)};
+$('nx').onclick=function(){qi++;show()};
+if(k==L){$('spk').onclick=function(){speak(q[1])};$('txt').onclick=function(){showTxt=true;$('say').textContent=q[1]}}
+if(k==W)fogInit()}
+function fogInit(){var c=$('fog'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.scale(d,d);
+x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--fog')||'#9fb2c0';x.fillRect(0,0,r.width,r.height);
+x.fillStyle='rgba(255,255,255,.85)';x.font='600 16px "Noto Sans Bengali",sans-serif';x.textAlign='center';x.fillText('এখানে ঘষে মুছুন',r.width/2,r.height/2+6);
+x.globalCompositeOperation='destination-out';var dn=false;
+function m(e){if(!dn)return;var b=c.getBoundingClientRect();x.beginPath();x.arc(e.clientX-b.left,e.clientY-b.top,24,0,7);x.fill()}
+c.onpointerdown=function(e){dn=true;m(e)};c.onpointermove=m;c.onpointerup=c.onpointerleave=function(){dn=false}}
+$('tabs').onclick=function(e){var b=e.target.closest('button');if(b)start(+b.getAttribute('data-i'))};
+$('lang').onclick=function(e){var b=e.target.closest('button');if(!b)return;lang=b.getAttribute('data-l');var bs=$('lang').querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].className=bs[i]==b?'on':'';note()};
+start(0);
+</script>
+</body>
+</html>
