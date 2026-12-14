@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Deutsch mit Hero – Modalverben</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#231942;--bg:#f7f5ff;--vio:#5e4ae3;--sun:#ffc93c;--cor:#ff6b5b;--mint:#1fb58f;--sky:#4cc9f0;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI","Noto Sans Bengali","Nirmala UI",Vrinda,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--ink);color:#fff;flex-wrap:wrap}
+h1{font-size:19px;margin:0;font-weight:800}h1 span{color:var(--sun)}
+#dots{display:flex;gap:6px;flex-wrap:wrap}#dots i{width:14px;height:14px;border-radius:50%;background:#4a3f78;border:2px solid #fff3}
+#dots i.on{background:var(--sun)}#dots i.cur{outline:3px solid #fff;outline-offset:1px}
+.btn{border:3px solid var(--ink);background:var(--card);border-radius:14px;padding:8px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:.12s}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}.pri{background:var(--vio);color:#fff}header .btn{padding:4px 12px;font-size:14px}
+main{max-width:1000px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+#side{position:sticky;top:12px;text-align:center}
+#say{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;position:relative;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);min-height:70px;text-align:left}
+#say:after{content:"";position:absolute;bottom:-14px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+#hero svg{width:170px;height:170px;overflow:visible}
+#stage{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:22px;box-shadow:6px 6px 0 var(--ink);min-height:420px}
+h2{margin:0 0 6px;font-size:26px;line-height:1.2}p{margin:.4em 0}.bn{color:#5a4f86}.sm{font-size:14px}
+nav{display:flex;justify-content:space-between;margin-top:20px}
+.big{font-size:30px;font-weight:800;color:var(--vio)}
+.m{background:var(--cor);color:#fff}.s{background:var(--sky)}.o{background:var(--sun)}.i{background:var(--mint);color:#fff}
+.m,.s,.o,.i{padding:2px 8px;border-radius:8px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:3px solid var(--ink);border-radius:12px;background:#fff;padding:5px 12px;font-weight:700}
+.chip.sel{background:var(--sun)}.chip.vis:not(.sel){background:#d9f6ec}
+.panel{border:3px dashed var(--vio);border-radius:16px;padding:14px;margin-top:6px}
+.ex{font-size:23px;font-weight:700}
+#bl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.b{border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:800;font-size:20px;text-align:center}.b small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.bad{color:var(--cor);font-weight:800}.good{color:var(--mint);font-weight:800}
+.rule{background:#f1eeff;border-left:6px solid var(--vio);padding:8px 12px;border-radius:8px;margin:8px 0}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin:10px 0}
+td,th{padding:8px;border-radius:10px;text-align:center;background:#f1eeff;font-weight:700;transition:.2s}th{background:var(--ink);color:#fff}td:first-child{background:var(--sky)}
+.t-same td.same,.t-inf td.inf{background:var(--sun);animation:pulse .9s 3}.t-ihr td.ihr{background:var(--mint);color:#fff;animation:pulse .9s 3}
+.t-vow td.vow{background:var(--cor);color:#fff;animation:pulse .9s 3}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.opts{display:grid;gap:10px;margin:14px 0}.opt{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:10px 14px;text-align:left;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.opt.ok{background:var(--mint);color:#fff;animation:pop .4s}.opt.no{background:var(--cor);color:#fff;animation:shake .4s;opacity:.7}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.zone{min-height:58px;border:3px dashed var(--vio);border-radius:14px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.zone .chip,.pool .chip{box-shadow:2px 2px 0 var(--ink)}.pool{display:flex;gap:8px;flex-wrap:wrap}
+.meta{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}.fb{margin-top:10px;padding:10px;border-radius:12px;background:#d9f6ec;font-weight:700}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:9;animation:fall 2.2s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* Hero */
+#hero g{transform-box:fill-box;transform-origin:center}
+#hero .brow{transform-origin:center;transition:.3s;transform-box:fill-box}
+#hero .arm{transition:.3s;transform-box:fill-box}
+#hero{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+#hero[data-m=happy]{animation:hop .5s 2}#hero[data-m=excited],#hero[data-m=celebrate]{animation:hop .45s infinite}
+#hero[data-m=confused]{animation:shake .5s 2}@keyframes hop{50%{transform:translateY(-18px)}}
+#hero[data-m=confused] .bL{transform:rotate(-18deg)}#hero[data-m=confused] .bR{transform:rotate(10deg) translateY(-3px)}
+#hero[data-m=excited] .brow,#hero[data-m=celebrate] .brow,#hero[data-m=happy] .brow{transform:translateY(-4px)}
+#hero[data-m=celebrate] .aL{transform:rotate(60deg)}#hero[data-m=celebrate] .aR{transform:rotate(-60deg)}
+#hero[data-m=excited] .aL{transform:rotate(30deg)}#hero[data-m=excited] .aR{transform:rotate(-30deg)}
+@media(max-width:760px){main{grid-template-columns:1fr}#side{position:static;display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}#side #hero{order:-1}#hero svg{width:110px;height:110px}#say{margin:0}#say:after{display:none}#stage{padding:14px}.ex{font-size:20px}.b{font-size:17px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Deutsch mit <span>Hero</span> – Modalverben</h1><div id="dots" aria-label="Fortschritt"></div><button class="btn" id="reset">↺ Neu starten</button></header>
+<main><aside id="side"><div id="say" aria-live="polite"></div>
+<div id="hero" data-m="idle"><svg viewBox="0 0 120 130" role="img" aria-label="Hero">
+<path d="M30 70 L8 124 L112 124 L90 70Z" fill="#ff6b5b" stroke="#231942" stroke-width="3" stroke-linejoin="round"/>
+<ellipse class="arm aL" cx="21" cy="84" rx="8" ry="13" fill="#ffc93c" stroke="#231942" stroke-width="3"/>
+<ellipse class="arm aR" cx="99" cy="84" rx="8" ry="13" fill="#ffc93c" stroke="#231942" stroke-width="3"/>
+<circle cx="60" cy="70" r="42" fill="#ffc93c" stroke="#231942" stroke-width="3"/>
+<path d="M60 18 l5 11 12 1 -9 8 3 12 -11-6 -11 6 3-12 -9-8 12-1z" fill="#5e4ae3" stroke="#231942" stroke-width="2" transform="translate(0,-6) scale(.8) translate(15,3)"/>
+<rect x="26" y="52" width="68" height="24" rx="12" fill="#5e4ae3" stroke="#231942" stroke-width="3"/>
+<circle cx="45" cy="64" r="8" fill="#fff"/><circle cx="75" cy="64" r="8" fill="#fff"/><circle cx="46" cy="65" r="4" fill="#231942"/><circle cx="76" cy="65" r="4" fill="#231942"/>
+<line class="brow bL" x1="37" y1="47" x2="53" y2="47" stroke="#231942" stroke-width="4" stroke-linecap="round"/><line class="brow bR" x1="67" y1="47" x2="83" y2="47" stroke="#231942" stroke-width="4" stroke-linecap="round"/>
+<circle cx="34" cy="86" r="5" fill="#ff6b5b" opacity=".5"/><circle cx="86" cy="86" r="5" fill="#ff6b5b" opacity=".5"/>
+<path id="mouth" d="M50 88 Q60 94 70 88" fill="none" stroke="#231942" stroke-width="3.5" stroke-linecap="round"/></svg></div></aside>
+<section><div id="stage"></div><nav><button class="btn" id="prev">← Zurück</button><button class="btn pri" id="next">Weiter →</button></nav></section></main>
+<script>
+const $=s=>document.querySelector(s),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),pick=(a,n)=>sh(a).slice(0,n);
+/* ---- Daten ---- */
+const V=[
+['können','পারা / সক্ষম হওয়া','Ich kann Deutsch sprechen.','আমি জার্মান ভাষায় কথা বলতে পারি।','Fähigkeit: Du hast die Kraft oder das Wissen. (সামর্থ্য)',['Ich','kann','Deutsch','sprechen'],['আমি','পারি','জার্মান ভাষায়','কথা বলতে']],
+['müssen','অবশ্যই করতে হবে','Ich muss heute arbeiten.','আমাকে আজ কাজ করতেই হবে।','Pflicht: Es geht nicht anders. (বাধ্যবাধকতা)',['Ich','muss','heute','arbeiten']],
+['wollen','ইচ্ছা করা / চাই','Ich will Wasser trinken.','আমি পানি পান করতে চাই।','Wunsch: Du willst es stark. (দৃঢ় ইচ্ছা)',['Ich','will','Wasser','trinken']],
+['dürfen','অনুমতি থাকা','Ich darf hier spielen.','আমার এখানে খেলার অনুমতি আছে।','Erlaubnis: Jemand sagt „Ja“. (অনুমতি)',['Ich','darf','hier','spielen']],
+['sollen','করা উচিত / নির্দেশ পাওয়া','Ich soll meine Hausaufgaben machen.','আমাকে আমার বাড়ির কাজ করতে বলা হয়েছে।','Auftrag: Eine andere Person sagt es. (অন্যের নির্দেশ বা প্রত্যাশা)',['Ich','soll','meine Hausaufgaben','machen']],
+['mögen','পছন্দ করা','Ich mag Schokolade essen.','আমি চকলেট খেতে পছন্দ করি।','Vorliebe: Du findest etwas gut. (পছন্দ)',['Ich','mag','Schokolade','essen']],
+['möchten','ভদ্রভাবে কিছু চাইতে বা করতে চাওয়া','Ich möchte einen Kaffee trinken.','আমি এক কাপ কফি পান করতে চাই।','Höflicher Wunsch. möchten ist die Konjunktiv-II-Form von mögen – im A1 lernst du es als eigenes Verb. (ভদ্র অনুরোধ)',['Ich','möchte','einen Kaffee','trinken']]];
+const F={können:'kann kannst kann können könnt können',müssen:'muss musst muss müssen müsst müssen',wollen:'will willst will wollen wollt wollen',dürfen:'darf darfst darf dürfen dürft dürfen',sollen:'soll sollst soll sollen sollt sollen',mögen:'mag magst mag mögen mögt mögen',möchten:'möchte möchtest möchte möchten möchtet möchten'};
+for(const k in F)F[k]=F[k].split(' ');
+const PR=['ich','du','er/sie/es','wir','ihr','sie/Sie'],VOW={können:1,müssen:1,wollen:1,dürfen:1,mögen:1};
+const MOUTH={idle:'M50 88 Q60 94 70 88',happy:'M46 84 Q60 102 74 84Z',confused:'M48 92 Q54 86 60 92 T72 92',excited:'M47 84 Q60 108 73 84Z',celebrate:'M47 84 Q60 108 73 84Z'};
+/* ---- Hero ---- */
+let sayT;
+function hero(m,t){$('#hero').dataset.m=m;$('#mouth').setAttribute('d',MOUTH[m]);$('#mouth').setAttribute('fill',/Z$/.test(MOUTH[m])?'#c2394b':'none');
+ if(t)$('#say').innerHTML=t;clearTimeout(sayT);if(m!='idle'&&m!='excited')sayT=setTimeout(()=>{$('#hero').dataset.m='idle';$('#mouth').setAttribute('d',MOUTH.idle);$('#mouth').setAttribute('fill','none')},m=='celebrate'?4000:1800)}
+function confetti(){for(let n=0;n<60;n++){const d=document.createElement('div');d.className='cf';d.style.cssText=`left:${Math.random()*100}vw;background:${pick(['#ffc93c','#ff6b5b','#1fb58f','#4cc9f0','#5e4ae3'],1)[0]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()}s`;document.body.append(d);setTimeout(()=>d.remove(),3200)}}
+/* ---- Aufgaben ---- */
+const mc=(k,q,o,a,ex)=>({k,q,o,a,ex}),ord=(w,bn)=>({k:'E',ord:1,q:'Bringe die Wörter in die richtige Reihenfolge.',w,a:w.join(' '),ex:'',bn});
+const Q={
+A:()=>pick(V,4).map(v=>mc('A',`Was bedeutet <span class="big">${v[0]}</span>?`,[v[1],...pick(V.filter(x=>x!=v),2).map(x=>x[1])],v[1],`${v[2]} – ${v[3]}`)),
+B:()=>pick(V,3).map(v=>{const a=F[v[0]][0];return mc('B',v[2].replace(a,'<b>___</b>'),[a,...pick(V.filter(x=>x!=v),2).map(x=>F[x[0]][0])],a,`${v[2]} – ${v[3]}`)}),
+C:()=>pick([['Du <b>___</b> heute arbeiten.','musst','muss müssen','Du musst heute arbeiten. – তোমাকে আজ কাজ করতে হবে।'],['Wir <b>___</b> Deutsch lernen.','wollen','wollt will','Wir wollen Deutsch lernen. – আমরা জার্মান শিখতে চাই।'],['Ihr <b>___</b> hier spielen.','dürft','darf dürfen','Ihr dürft hier spielen. – তোমাদের এখানে খেলার অনুমতি আছে।'],['Er <b>___</b> gut Deutsch sprechen.','kann','kannst können','Er kann gut Deutsch sprechen. – সে ভালো জার্মান বলতে পারে।'],['Du <b>___</b> Schokolade essen.','magst','mag mögen','Du magst Schokolade essen. – তুমি চকলেট খেতে পছন্দ করো।']],4).map(x=>mc('C',x[0],[x[1],...x[2].split(' ')],x[1],x[3])),
+D:()=>[['Ich möchte einen Kaffee <b>___</b>.','trinken','trinke trinkt','Ich möchte einen Kaffee trinken. – আমি এক কাপ কফি পান করতে চাই।'],['Ich kann Deutsch <b>___</b>.','sprechen','spreche spricht','Ich kann Deutsch sprechen. – আমি জার্মান বলতে পারি।'],['Ich muss heute <b>___</b>.','arbeiten','arbeite arbeitet','Ich muss heute arbeiten. – আমাকে আজ কাজ করতে হবে।'],['Ich darf hier <b>___</b>.','spielen','spiele spielt','Ich darf hier spielen. – আমি এখানে খেলতে পারি (অনুমতি আছে)।']].map(x=>mc('D',x[0],[x[1],...x[2].split(' ')],x[1],x[3])),
+E:()=>[ord(['Ich','kann','Deutsch','sprechen'],'আমি জার্মান ভাষায় কথা বলতে পারি।'),ord(['Ich','will','Wasser','trinken'],'আমি পানি পান করতে চাই।'),ord(['Ich','soll','meine Hausaufgaben','machen'],'আমাকে আমার বাড়ির কাজ করতে বলা হয়েছে।')]
+};
+const QF=()=>{const raw=[['Im Park. Du fragst: „<b>___</b> ich hier sitzen?“','Darf','Muss Soll','আমি কি এখানে বসতে পারি? (অনুমতি চাওয়া)'],['Lehrer: „Sprichst du Deutsch?“ – Du: „Ja, ich <b>___</b> ein bisschen Deutsch sprechen.“','kann','muss darf','হ্যাঁ, আমি একটু জার্মান বলতে পারি। (সামর্থ্য)'],['Im Café. Kellner: „Was möchten Sie?“ – Du: „Ich <b>___</b> einen Tee trinken.“','möchte','muss soll','আমি এক কাপ চা খেতে চাই। (ভদ্র অনুরোধ)'],['Freund: „Kommst du heute ins Kino?“ – Du: „Nein, ich <b>___</b> arbeiten.“','muss','darf mag','না, আমাকে কাজ করতে হবে। (বাধ্যবাধকতা)'],['Mutter: „Was willst du?“ – Du: „Ich <b>___</b> Wasser trinken.“','will','soll darf','আমি পানি পান করতে চাই। (ইচ্ছা)']];return raw.map(x=>mc('F',x[0],[x[1],...x[2].split(' ')],x[1],x[3]))};
+Q.F=QF;
+Q.T=()=>sh([...pick(Q.A(),1),...pick(Q.B(),2),...pick(Q.C(),2),...pick(Q.D(),1),...pick(Q.E(),1),...pick(Q.F(),1)]);
+/* ---- Bildschirme ---- */
+const SC=[
+{n:'intro',h:['excited','Hallo! Ich bin Hero. Heute lernen wir Modalverben! হ্যালো! আজ আমরা Modalverben শিখব।']},
+{n:'mean',h:['excited','Tippe auf jedes Verb. প্রতিটি Verb-এ ট্যাপ করো।']},
+{n:'struct',h:['excited','Wichtig! Der Infinitiv geht ans Ende. মূল Verb শেষে যায়!']},
+{n:'conj',h:['excited','Schau dir die Muster an! প্যাটার্নগুলো দেখো।']},
+{n:'A',t:'Aktivität A – Bedeutung',h:['idle','Was bedeutet das Verb? Verb-টির অর্থ কী?']},
+{n:'B',t:'Aktivität B – Das richtige Modalverb',h:['idle','Welches Modalverb passt? কোনটি বসবে?']},
+{n:'C',t:'Aktivität C – Konjugation',h:['idle','Achte auf die Person! ব্যক্তি অনুযায়ী রূপ বেছে নাও।']},
+{n:'D',t:'Aktivität D – Satz vervollständigen',h:['idle','Welche Form hat das Hauptverb? মূল Verb কোন রূপে থাকে?']},
+{n:'E',t:'Aktivität E – Satzbau',h:['idle','Baue den Satz! বাক্যটি সাজাও।']},
+{n:'F',t:'Aktivität F – Im Alltag',h:['idle','Lies den Dialog. সংলাপটি পড়ে সঠিক Modalverb বাছাই করো।']},
+{n:'T',t:'Abschlusstest',h:['idle','Zeig, was du kannst! তুমি কী শিখেছ দেখাও।']},
+{n:'end'}];
+let cur=0,done={},res={};
+const R=[intro,mean,struct,conj,...[...'ABCDEF'].map(k=>()=>quiz(k)),()=>quiz('T'),end];
+function go(i){cur=Math.max(0,Math.min(SC.length-1,i));$('#dots').innerHTML=SC.map((_,k)=>`<i class="${k<=cur?'on':''} ${k==cur?'cur':''}"></i>`).join('');
+ const s=SC[cur];if(s.h)hero(...s.h);R[cur]();nav();scrollTo({top:0,behavior:'smooth'})}
+function nav(){$('#prev').disabled=cur==0;$('#next').disabled=cur==SC.length-1||(SC[cur].t&&!done[cur]);$('#next').style.visibility=cur==SC.length-1?'hidden':''}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#reset').onclick=()=>{done={};res={};go(0)};
+const st=h=>$('#stage').innerHTML=h;
+function intro(){st(`<h2>Was sind Modalverben?</h2><p class="bn">Modalverben হলো “সাহায্যকারী Verb”। এগুলো বলে — পারা, করতে হবে, চাই, অনুমতি আছে ইত্যাদি।</p>
+<p>Ohne Modalverb: <span class="ex"><span class="s">Ich</span> spreche <span class="o">Deutsch</span>.</span></p><p>Mit Modalverb: <span class="ex"><span class="s">Ich</span> <span class="m">kann</span> <span class="o">Deutsch</span> <span class="i">sprechen</span>.</span></p>
+<div class="rule">Du lernst 7 Modalverben: <b>können, müssen, wollen, dürfen, sollen, mögen, möchten</b>.<br><span class="bn sm">সাতটি Modalverb: অর্থ → উদাহরণ → বাক্য গঠন → রূপ → অনুশীলন → পরীক্ষা।</span></div>
+<p class="sm">Farben: <span class="s">Subjekt</span> <span class="m">Modalverb</span> <span class="o">Info</span> <span class="i">Infinitiv</span></p>`)}
+let sel=-1,vis=new Set;
+function mean(){sel=-1;vis=new Set;const draw=()=>{const v=V[sel],p=sel<0?'<p class="bn">উপরের যেকোনো Verb-এ ট্যাপ করো।</p>':`<div class="big">${v[0]}</div><p class="bn"><b>${v[1]}</b></p><p class="ex">${v[2].replace(F[v[0]][0],`<span class="m">${F[v[0]][0]}</span>`)}</p><p class="bn">${v[3]}</p><div class="rule">${v[4]}</div>`;
+ st(`<h2>Die 7 Modalverben</h2><div class="chips">${V.map((v,k)=>`<button class="chip ${k==sel?'sel':vis.has(k)?'vis':''}" data-k="${k}">${v[0]}</button>`).join('')}</div><div class="panel">${p}</div><p class="sm bn">${vis.size}/7 gesehen</p>`);
+ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{sel=+c.dataset.k;vis.add(sel);hero('happy',vis.size==7?'Super! Alle 7 gesehen! চমৎকার, সবগুলো দেখা হয়ে গেছে!':`<b>${V[sel][0]}</b> – ${V[sel][1]}`);draw()})};draw()}
+let sx=0,moved=false;
+function struct(){sx=0;moved=false;const draw=()=>{const v=V[sx],b=v[5],o=moved?[0,1,2,3]:[0,1,3,2],cl=['s','m','o','i'],lb=['Subjekt','Modalverb','Info','Infinitiv'],bn=v[6];
+ st(`<h2>Der Satzbau</h2><p class="bn sm">Subjekt + Modalverb (Position 2) + Info + Infinitiv (am Ende)</p><div class="chips">${V.map((x,k)=>`<button class="chip ${k==sx?'sel':''}" data-k="${k}">${x[0]}</button>`).join('')}</div>
+ <div id="bl">${o.map(k=>`<div class="b ${cl[k]}">${b[k]}<small>${lb[k]}</small></div>`).join('')}</div>
+ ${bn?`<div id="bnb" style="display:flex;flex-wrap:wrap;gap:10px" class="bn">${bn.map((w,k)=>`<span class="b ${cl[k]}" style="font-size:16px">${w}</span>`).join('')}</div>`:`<p class="bn">${v[3]}</p>`}
+ <p id="vd" class="${moved?'good':'bad'}">${moved?'✓ '+v[2]:'✗ '+b[0]+' '+b[1]+' '+b[3]+' '+b[2]+'. – Falsch!'}</p>
+ <button class="btn pri" id="mv" ${moved?'disabled':''}>Infinitiv ans Ende!</button> <button class="btn" id="rp">↺ Nochmal</button>
+ <div class="rule"><b>Regel 1:</b> Das Modalverb ist konjugiert und steht auf Position 2.<br><span class="bn sm">Modalverb ব্যক্তি অনুযায়ী বদলায় এবং দ্বিতীয় স্থানে বসে।</span></div>
+ <div class="rule"><b>Regel 2:</b> Das Hauptverb bleibt im Infinitiv und geht ans Satzende.<br><span class="bn sm">মূল Verb অপরিবর্তিত (Infinitiv) থাকে এবং বাক্যের শেষে যায়।</span></div>`);
+ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{sx=+c.dataset.k;moved=false;hero('excited','Schau: wo steht <b>'+V[sx][5][3]+'</b>?');draw()});
+ $('#rp').onclick=()=>{moved=false;hero('excited');draw()};
+ $('#mv').onclick=()=>{moved=true;const bl=$('#bl'),el=bl.children[2],bs=[...bl.children],o0=bs.map(x=>x.getBoundingClientRect());bl.append(el);
+  bs.forEach((x,k)=>{const n=x.getBoundingClientRect();x.style.transition='none';x.style.transform=`translate(${o0[k].left-n.left}px,${o0[k].top-n.top}px)`});bl.offsetWidth;
+  bs.forEach(x=>{x.style.transition='transform .9s cubic-bezier(.3,1.4,.5,1)';x.style.transform=''});
+  $('#vd').className='good';$('#vd').textContent='✓ '+v[2];$('#mv').disabled=true;hero('happy','So ist es richtig! এভাবেই সঠিক — Infinitiv সবসময় শেষে!')}};draw()}
+let cv=0;
+function conj(){cv=0;let pat='';const draw=()=>{const k=V[cv][0],f=F[k];
+ st(`<h2>Konjugation</h2><div class="chips">${V.map((x,i)=>`<button class="chip ${i==cv?'sel':''}" data-k="${i}">${x[0]}</button>`).join('')}</div>
+ <table class="${pat}"><tr><th>Person</th><th>${k}</th></tr>${PR.map((p,i)=>`<tr><td>${p}</td><td class="${[0,2].includes(i)?'same ':''}${[3,5].includes(i)?'inf ':''}${i==4?'ihr ':''}${i<3&&VOW[k]?'vow':''}">${f[i]}</td></tr>`).join('')}</table>
+ <p class="sm">Muster zeigen: প্যাটার্ন দেখো</p><div class="chips"><button class="chip" data-p="t-same">ich = er/sie/es</button><button class="chip" data-p="t-vow">Vokalwechsel (Singular)</button><button class="chip" data-p="t-inf">wir / sie = Infinitiv</button><button class="chip" data-p="t-ihr">ihr</button></div>
+ <div class="rule sm" id="pt">${{ 't-same':'ich und er/sie/es haben fast immer dieselbe Form. (ich ও er/sie/es-এর রূপ একই)','t-vow':VOW[k]?'Im Singular ändert sich oft der Vokal: '+V[cv][0]+' → '+f[0]+'. (একবচনে স্বরবর্ণ বদলায়)':k+': kein Vokalwechsel – ein Sonderfall! (এখানে স্বরবর্ণ বদলায় না)','t-inf':'wir und sie/Sie benutzen den Infinitiv: '+f[3]+'. (Infinitiv-এর মতোই)','t-ihr':'ihr hat eine eigene Form: '+f[4]+'. (ihr-এর নিজস্ব রূপ)','':'Tippe auf ein Muster. কোনো প্যাটার্নে ট্যাপ করো।'}[pat]}</div>`);
+ document.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{cv=+c.dataset.k;draw()});
+ document.querySelectorAll('[data-p]').forEach(c=>c.onclick=()=>{pat=c.dataset.p;hero('excited');draw()})};draw()}
+/* Quiz */
+function quiz(key){const items=Q[key](),T=key=='T';let i=0,first=0,tries=0;
+ const draw=()=>{const q=items[i];tries=0;let sol=[],pool=q.ord?sh(q.w):[];
+  st(`<h2>${SC[cur].t}</h2><div class="meta"><span>Frage ${i+1}/${items.length}</span><span>⭐ ${first}</span></div><p class="ex">${q.q}</p>
+  ${q.ord?`<div class="zone" id="zn"></div><div class="pool" id="pl"></div><p><button class="btn pri" id="ck">Prüfen</button></p>`:`<div class="opts">${sh(q.o).map(o=>`<button class="opt">${o}</button>`).join('')}</div>`}<div id="fb"></div>`);
+  const win=()=>{if(!tries)first++;if(T)res.t=first;hero('happy',pick(['Sehr gut! একদম ঠিক!','Richtig! চমৎকার!','Toll! তুমি Modalverben বুঝতে শুরু করেছ!'],1)[0]);
+   $('#fb').innerHTML=`<div class="fb">✓ ${q.ord?q.a.replace(/^./,c=>c)+'. – '+q.bn:q.ex}</div><p><button class="btn pri" id="nx">${i<items.length-1?'Nächste Frage →':'Fertig ✓'}</button></p>`;
+   $('#nx').onclick=()=>{if(i<items.length-1){i++;draw()}else{done[cur]=1;nav();if(T){go(cur+1);return}hero('celebrate','Aktivität geschafft! '+first+'/'+items.length+' beim ersten Versuch. চমৎকার!');confetti();$('#stage').innerHTML+=`<p class="good">🎉 Aktivität abgeschlossen! Weiter →</p>`}}};
+  const lose=()=>{tries++;hero('confused',q.ord?'আবার চেষ্টা করো! Modalverb-এর পরে মূল Verb কোথায় বসে মনে আছে? (Modalverb auf Position 2, Infinitiv am Ende)':'আবার চেষ্টা করো! Modalverb-এর পরে মূল Verb কোথায় বসে মনে আছে? Versuch es nochmal!')};
+  if(q.ord){const rd=()=>{$('#zn').innerHTML=sol.map((w,k)=>`<button class="chip" data-s="${k}">${w}</button>`).join('');$('#pl').innerHTML=pool.map((w,k)=>`<button class="chip" data-p="${k}">${w}</button>`).join('');
+    document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{pool.push(sol.splice(+b.dataset.s,1)[0]);rd()});document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sol.push(pool.splice(+b.dataset.p,1)[0]);rd()})};rd();
+   $('#ck').onclick=()=>{if($('#nx'))return;sol.join(' ')==q.a?win():lose()}}
+  else document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if($('#nx')||b.classList.contains('no'))return;if(b.textContent==q.a){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);win()}else{b.classList.add('no');lose()}})};draw()}
+function end(){const s=res.t??0;hero('celebrate','Gratulation! অভিনন্দন! তুমি Modalverben শিখেছ!');confetti();
+ st(`<h2>🎉 Geschafft!</h2><p class="ex">Testergebnis: ${s} / 8 ${'⭐'.repeat(Math.round(s/2))}</p><p class="bn">${s>=6?'অসাধারণ! তুমি Modalverben ভালো বুঝে গেছ।':'ভালো চেষ্টা! আবার অনুশীলন করলে আরও ভালো হবে।'}</p>
+ <div class="rule"><span class="s">Ich</span> <span class="m">kann</span> <span class="o">Deutsch</span> <span class="i">sprechen</span>. – Modalverb auf Position 2, Infinitiv am Ende.</div>
+ <p><button class="btn pri" id="ag">↺ Nochmal spielen</button> <button class="btn" id="rv">Zur Wiederholung</button></p>`);
+ $('#ag').onclick=()=>{done={};res={};go(0)};$('#rv').onclick=()=>go(1)}
+go(0);
+</script></body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Deutsch mit Hero – Trennbare Verben</title>
+<meta name="claude:search" content="An interactive German grammar lesson for learners. The learner picks aufstehen to fill the sentence Ich _ um 7 Uhr _, then watches the separable verb split into auf and stehen, conjugate and move into place, with a Bangla translation. A friendly mascot named Hero reacts. Looks like a bright, rounded language-learning app, similar to Duolingo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3ff;--surface:#fff;--ink:#1b2340;--muted:#66718f;--blue:#2f6bff;--blue-t:rgba(47,107,255,.14);--amber:#e07b00;--amber-t:rgba(255,159,28,.2);--green:#1fae6e;--red:#e5484d;--red-t:rgba(229,72,77,.12);--line:#dbe3f6;--shadow:0 12px 34px rgba(40,70,150,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1426;--surface:#192039;--ink:#eef2ff;--muted:#9aa6c8;--blue:#6b97ff;--amber:#ffb347;--line:#2a3354;--shadow:0 12px 34px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0f1426;--surface:#192039;--ink:#eef2ff;--muted:#9aa6c8;--blue:#6b97ff;--amber:#ffb347;--line:#2a3354;--shadow:0 12px 34px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,-apple-system,"Noto Sans Bengali","Nirmala UI","Kohinoor Bangla",sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+.app{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{font-weight:800;font-size:1.1rem}.brand span{color:var(--blue)}
+.dots{display:flex;gap:6px}.dot{width:34px;height:9px;border-radius:9px;background:var(--line);transition:.4s}.dot.on{background:var(--green)}
+.stage{background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:clamp(18px,4vw,34px);text-align:center}
+.tag{display:inline-block;background:var(--blue-t);color:var(--blue);font-weight:800;font-size:.8rem;border-radius:99px;padding:5px 14px;letter-spacing:.04em}
+.sub{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.sentence{font-size:clamp(1.5rem,5.2vw,2.8rem);font-weight:800;line-height:2.1;margin:12px 0 4px}
+.slot{display:inline-block;vertical-align:baseline;min-width:3em;height:1.3em;border-bottom:4px dashed var(--line);margin:0 .1em;line-height:1.3;border-radius:.3em;transition:.3s}
+.slot.s2{min-width:2em}
+.slot.target{border-color:var(--blue);background:var(--blue-t);animation:pulse .8s infinite alternate}
+.slot.filled{border-bottom:0;padding:.0em .3em;animation:pop .5s}
+.slot.filled.blue{color:var(--blue);background:var(--blue-t)}.slot.filled.amber{color:var(--amber);background:var(--amber-t)}
+@keyframes pulse{to{transform:scale(1.07)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.capbox{min-height:76px;margin-top:6px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.capbox.pop{animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+#cap{font-weight:800;font-size:1.08rem}#capbn{color:var(--muted);font-size:.95rem}
+#bn{font-size:clamp(1.2rem,3.6vw,1.7rem);font-weight:700;color:var(--green);margin-top:6px;display:none}
+#bn.show{display:block;animation:fade .6s}
+.formula{display:none;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:800}
+.formula.show{display:flex;animation:fade .6s}
+.formula b{background:var(--bg);border-radius:12px;padding:6px 12px;font-weight:800}
+.formula .f2{color:var(--blue);background:var(--blue-t)}.formula .f3{color:var(--amber);background:var(--amber-t)}
+.play{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center;margin-top:20px}
+.hbox{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bubble{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:8px 14px;font-weight:700;font-size:.95rem;text-align:center;position:relative;box-shadow:var(--shadow);transition:.3s}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-8px;width:14px;height:14px;background:inherit;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bubble.bad{border-color:var(--red);color:var(--red);animation:shake .5s}
+.bubble.good{border-color:var(--green);color:var(--green)}
+#hero{width:150px;height:auto;overflow:visible;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.m,.brow-c{display:none}
+#hero[data-mood=idle] .m-idle,#hero[data-mood=happy] .m-idle,#hero[data-mood=confused] .m-conf,#hero[data-mood=celebrate] .m-cel{display:block}
+#hero[data-mood=confused] .brow-c{display:block}
+#hero[data-mood=confused]{animation:wob .6s 2}
+#hero[data-mood=confused] .pupil{transform:translate(4px,-3px)}
+#hero[data-mood=celebrate]{animation:hop .5s infinite alternate}
+#hero[data-mood=celebrate] .armL{transform:rotate(150deg)}#hero[data-mood=celebrate] .armR{transform:rotate(-150deg)}
+.armL,.armR{transition:transform .4s;transform-box:fill-box;transform-origin:50% 10%}
+#hero.reach .armR{transform:rotate(-70deg)}
+@keyframes wob{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes hop{to{transform:translateY(-22px)}}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{font:inherit;border:3px solid var(--line);border-bottom-width:6px;background:var(--surface);color:var(--ink);border-radius:22px;min-height:84px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s,opacity .4s;touch-action:manipulation}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--blue)}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.opt .l{width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--muted);font-weight:800;display:grid;place-items:center;flex:none}
+.opt .w{font-size:1.35rem;font-weight:800;line-height:1.2;display:inline-block}
+.opt.sel{border-color:var(--blue);background:var(--blue-t);transform:scale(1.04)}
+.opt.used{opacity:.45}
+.opt.dim{opacity:.35}
+.opt.wrong{border-color:var(--red);background:var(--red-t);animation:shake .5s}
+.opt:disabled{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#hand{position:fixed;z-index:50;font-size:2.4rem;opacity:0;pointer-events:none;margin:-6px 0 0 -18px;transition:left .85s cubic-bezier(.5,0,.2,1),top .85s cubic-bezier(.5,0,.2,1),opacity .3s,transform .15s}
+#hand.tap{transform:scale(.75) translateY(6px)}
+.fly{position:fixed;z-index:40;display:inline-flex;align-items:center;line-height:1.2;font-weight:800;margin:0;pointer-events:none}
+.fly.joined .chip{padding:0;background:transparent;color:var(--ink);border-color:transparent}
+.fly:not(.chip){gap:.5em;transition:gap .9s}.fly.joined{gap:0}
+.chip{display:inline-flex;padding:.1em .45em;border:3px solid;border-radius:.5em;transition:all .8s;white-space:nowrap;font-weight:800}
+.chip.pre{color:var(--amber);background:var(--amber-t)}.chip.stem{color:var(--blue);background:var(--blue-t)}
+.chip i{font-style:normal;display:inline-block;overflow:hidden;max-width:3em;transition:max-width .7s,opacity .7s,color .4s}
+.chip .e{max-width:0;opacity:0}
+.stem.cut .n{color:var(--red);text-decoration:line-through}
+.stem.conj .n{max-width:0;opacity:0}.stem.conj .e{max-width:1em;opacity:1}
+.btns{display:flex;justify-content:center;margin-top:16px}
+#replay{display:none;font:inherit;font-weight:800;font-size:1.05rem;color:#fff;background:var(--blue);border:0;border-bottom:5px solid rgba(0,0,0,.25);border-radius:18px;padding:14px 34px;cursor:pointer;touch-action:manipulation}
+#replay.show{display:inline-block;animation:pop .5s}
+.cf{position:fixed;width:10px;height:14px;border-radius:3px;z-index:60;pointer-events:none}
+@media(max-width:760px){.play{grid-template-columns:1fr}.hbox{flex-direction:row;justify-content:center;gap:14px}.bubble::after{left:-8px;bottom:50%;margin:0 0 -7px;transform:rotate(135deg)}#hero{width:96px}.opts{grid-template-columns:1fr}.opt{min-height:70px}.dot{width:22px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+  <div class="brand">Deutsch <span>mit Hero</span></div>
+  <div class="dots" aria-hidden="true"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+</header>
+<section class="stage">
+  <span class="tag">TRENNBARE VERBEN</span>
+  <p class="sub">Ergänze den Satz · বাক্যটি সম্পূর্ণ করুন</p>
+  <p class="sentence" id="sentence">Ich <span class="slot" id="s1"></span> um 7 Uhr <span class="slot s2" id="s2"></span>.</p>
+  <div class="capbox" id="capbox"><div id="cap">Wähle das passende Verb.</div><div id="capbn">সঠিক ক্রিয়াটি বেছে নিন।</div></div>
+  <div id="bn">আমি সকাল ৭টায় ঘুম থেকে উঠি।</div>
+  <div class="formula" id="formula"><b>Ich</b>+<b class="f2">stehe</b>+<b>um 7 Uhr</b>+<b class="f3">auf</b></div>
+</section>
+<section class="play">
+  <div class="hbox">
+    <div class="bubble" id="bubble">Wähle das richtige Verb! 👇</div>
+    <svg id="hero" data-mood="idle" viewBox="0 0 160 170" role="img" aria-label="Hero, the friendly mascot">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset="1" stop-color="#6a4cff"/></linearGradient></defs>
+      <ellipse cx="80" cy="162" rx="40" ry="6" fill="rgba(0,0,0,.15)"/>
+      <ellipse class="armL" cx="26" cy="108" rx="11" ry="17" fill="#4b7dff"/>
+      <ellipse class="armR" cx="134" cy="108" rx="11" ry="17" fill="#4b7dff"/>
+      <circle cx="80" cy="100" r="58" fill="url(#g)"/>
+      <ellipse cx="80" cy="118" rx="36" ry="30" fill="rgba(255,255,255,.18)"/>
+      <polygon points="80,26 128,44 80,60 32,44" fill="#1b2340"/><rect x="58" y="50" width="44" height="12" rx="4" fill="#1b2340"/>
+      <line x1="122" y1="46" x2="124" y2="68" stroke="#ffb020" stroke-width="3"/><circle cx="124" cy="70" r="4" fill="#ffb020"/>
+      <circle cx="60" cy="92" r="14" fill="#fff"/><circle cx="100" cy="92" r="14" fill="#fff"/>
+      <circle class="pupil" cx="61" cy="94" r="7" fill="#1b2340"/><circle class="pupil" cx="101" cy="94" r="7" fill="#1b2340"/>
+      <circle cx="63" cy="91" r="2.4" fill="#fff"/><circle cx="103" cy="91" r="2.4" fill="#fff"/>
+      <g class="brow-c" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"><line x1="48" y1="72" x2="70" y2="76"/><line x1="112" y1="70" x2="90" y2="78"/></g>
+      <circle cx="42" cy="112" r="7" fill="#ff8fb0" opacity=".6"/><circle cx="118" cy="112" r="7" fill="#ff8fb0" opacity=".6"/>
+      <path class="m m-idle" d="M66 114 Q80 128 94 114" fill="none" stroke="#1b2340" stroke-width="4" stroke-linecap="round"/>
+      <path class="m m-cel" d="M62 108 Q80 140 98 108 Z" fill="#1b2340"/>
+      <path class="m m-conf" d="M66 120 Q73 112 80 120 T94 120" fill="none" stroke="#1b2340" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="opts" id="opts">
+    <button class="opt" data-ok="0"><span class="l">a</span><span class="w">einsteigen</span></button>
+    <button class="opt" data-ok="1"><span class="l">b</span><span class="w">aufstehen</span></button>
+    <button class="opt" data-ok="0"><span class="l">c</span><span class="w">ankommen</span></button>
+  </div>
+</section>
+<div class="btns"><button id="replay">↻ Nochmal ansehen</button></div>
+</main>
+<div id="hand">👆</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const hero=$("#hero"),bubble=$("#bubble"),dots=$$(".dot"),opts=$$(".opt"),s1=$("#s1"),s2=$("#s2");
+let busy=false,done=false;
+const mood=m=>hero.dataset.mood=m;
+const say=(t,c)=>{bubble.textContent=t;bubble.className="bubble"+(c?" "+c:"")};
+function step(n,de,bn){
+  dots.forEach((d,i)=>d.classList.toggle("on",i<n));
+  $("#cap").textContent=de;$("#capbn").textContent=bn;
+  const b=$("#capbox");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+}
+async function flyTo(c,slot,txt,cls,ms=1200){
+  slot.classList.add("target");await sleep(400);
+  const cr=c.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+  const sc=parseFloat(getComputedStyle($("#sentence")).fontSize)/parseFloat(c.style.fontSize);
+  const dx=sr.left+sr.width/2-(cr.left+cr.width/2),dy=sr.top+sr.height/2-(cr.top+cr.height/2);
+  c.style.transition="transform "+ms+"ms cubic-bezier(.5,-.15,.3,1.15)";
+  c.style.transform="translate("+dx+"px,"+dy+"px) scale("+sc+")";
+  await sleep(ms+60);
+  slot.textContent=txt;slot.className=slot.className.replace("target","")+" filled "+cls;c.remove();
+}
+function confetti(){
+  const cols=["#2f6bff","#ff9f1c","#1fae6e","#e5484d","#a259ff"];
+  for(let i=0;i<50;i++){
+    const p=document.createElement("i");p.className="cf";p.style.background=cols[i%5];
+    p.style.left=(20+Math.random()*60)+"vw";p.style.top="25vh";document.body.appendChild(p);
+    const a=p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate("+((Math.random()-.5)*420)+"px,"+(220+Math.random()*350)+"px) rotate("+(Math.random()*720)+"deg)",opacity:0}],{duration:1600+Math.random()*900,easing:"cubic-bezier(.2,.7,.3,1)"});
+    a.onfinish=()=>p.remove();
+  }
+}
+async function wrong(btn){
+  busy=true;btn.classList.add("wrong");mood("confused");say("আবার চেষ্টা করুন!","bad");
+  await sleep(1500);
+  btn.classList.remove("wrong");mood("idle");say("Wähle das richtige Verb! 👇");busy=false;
+}
+async function run(card){
+  busy=true;
+  opts.forEach(o=>{if(o!==card)o.classList.add("dim");o.disabled=true});
+  const word=card.querySelector(".w");
+  // Step 1: select
+  step(1,"Hero wählt „aufstehen“","হিরো ক্রিয়াটি বেছে নিল");say("Ich nehme aufstehen!");mood("happy");
+  const hand=$("#hand"),hr=hero.getBoundingClientRect(),cr=card.getBoundingClientRect();
+  hand.style.transition="none";hand.style.left=(hr.right-30)+"px";hand.style.top=(hr.top+hr.height*.45)+"px";hand.style.opacity=1;
+  void hand.offsetWidth;hand.style.transition="";hero.classList.add("reach");
+  hand.style.left=(cr.left+cr.width*.62)+"px";hand.style.top=(cr.top+cr.height*.6)+"px";
+  await sleep(950);
+  hand.classList.add("tap");card.classList.add("sel");await sleep(350);hand.classList.remove("tap");await sleep(350);
+  hand.style.opacity=0;hero.classList.remove("reach");
+  // Step 2: split
+  step(2,"aufstehen = auf + stehen","ক্রিয়াটি দুই ভাগে ভাগ হয়ে যায়");say("Das Verb trennt sich!");
+  const wr=word.getBoundingClientRect(),fs=getComputedStyle(word).fontSize;
+  const fly=document.createElement("div");fly.className="fly joined";fly.style.cssText="left:"+wr.left+"px;top:"+wr.top+"px;font-size:"+fs;
+  fly.innerHTML='<span class="chip pre">auf</span><span class="chip stem"><i>steh</i><i class="e">e</i><i class="n">n</i></span>';
+  document.body.appendChild(fly);word.style.visibility="hidden";card.classList.remove("sel");card.classList.add("used");
+  await sleep(600);fly.classList.remove("joined");await sleep(1300);
+  const parts=[...fly.children],rects=parts.map(p=>p.getBoundingClientRect());
+  parts.forEach((p,i)=>{document.body.appendChild(p);p.classList.add("fly");p.style.left=rects[i].left+"px";p.style.top=rects[i].top+"px";p.style.fontSize=fs;});
+  fly.remove();const [pre,stem]=parts;
+  // Step 3: prefix to the end
+  step(3,"Das Präfix „auf“ wandert ans Satzende","উপসর্গ ‘auf’ বাক্যের শেষে চলে যায়");say("auf geht ans Ende →");
+  await flyTo(pre,s2,"auf","amber",1400);await sleep(500);
+  // Step 4: conjugate
+  step(4,"stehen → stehe (ich)","‘ich’-এর সাথে ক্রিয়া বদলায়: stehen → stehe");say("Ich + -e: stehe!");
+  await sleep(500);stem.classList.add("cut");await sleep(900);stem.classList.add("conj");await sleep(1000);
+  await flyTo(stem,s1,"stehe","blue",1300);await sleep(500);
+  // Step 5: final
+  step(5,"Ich stehe um 7 Uhr auf. ✔","সম্পূর্ণ বাক্য তৈরি হয়ে গেছে!");
+  $("#bn").classList.add("show");$("#formula").classList.add("show");
+  mood("celebrate");say("Super! Toll gemacht! 🎉","good");confetti();
+  await sleep(2200);mood("happy");
+  $("#replay").classList.add("show");done=true;busy=false;
+}
+function reset(){
+  $$(".fly,.cf").forEach(e=>e.remove());
+  [s1,s2].forEach((s,i)=>{s.textContent="";s.className="slot"+(i?" s2":"")});
+  opts.forEach(o=>{o.className="opt";o.disabled=false;o.querySelector(".w").style.visibility=""});
+  $("#bn").classList.remove("show");$("#formula").classList.remove("show");$("#replay").classList.remove("show");
+  dots.forEach(d=>d.classList.remove("on"));
+  $("#cap").textContent="Wähle das passende Verb.";$("#capbn").textContent="সঠিক ক্রিয়াটি বেছে নিন।";
+  mood("idle");say("Wähle das richtige Verb! 👇");done=false;busy=false;
+}
+opts.forEach(o=>o.addEventListener("click",()=>{
+  if(busy||done)return;
+  o.dataset.ok==="1"?run(o):wrong(o);
+}));
+$("#replay").addEventListener("click",reset);
+</script>
+</body>
+</html>

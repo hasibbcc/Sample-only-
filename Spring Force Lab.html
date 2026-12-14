@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spring Force Lab</title>
+<meta name="claude:search" content="An interactive physics lab where students drag a spring to learn force, displacement and Hooke's Law. It has a guided six-stage lesson, three experiments, a live data panel and a five-question quiz. Looks like a clean teaching lab with a blueprint-style bench. Also known as a Hooke's Law simulation.">
+<style>
+:root{--bg:#f3f6f4;--panel:#fff;--ink:#17262b;--mut:#55686d;--line:#d3dedb;--g:#1a9a4a;--r:#d6342f;--b:#1f6fd1;--y:#e0a400;--bench:#e6eeeb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1d;--panel:#18262a;--ink:#e8f1ef;--mut:#9db3b0;--line:#2c4247;--g:#3fd07a;--r:#ff6b63;--b:#6aa9ff;--y:#ffcb3d;--bench:#1d2f33}}
+:root[data-theme="dark"]{--bg:#101a1d;--panel:#18262a;--ink:#e8f1ef;--mut:#9db3b0;--line:#2c4247;--g:#3fd07a;--r:#ff6b63;--b:#6aa9ff;--y:#ffcb3d;--bench:#1d2f33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+header{padding:18px 20px 4px;max-width:1150px;margin:auto}
+h1{margin:0;font:700 clamp(26px,4vw,38px)/1.1 Georgia,"Times New Roman",serif}
+header p{margin:4px 0 0;color:var(--mut)}
+main{max-width:1150px;margin:auto;padding:12px 20px 40px;display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+h2{font:700 20px Georgia,serif;margin:0 0 8px}
+#stage{background:var(--bench);border-radius:12px;border:1px solid var(--line);touch-action:none;position:relative}
+svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+svg text{font-family:"Trebuchet MS",system-ui,sans-serif;fill:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover{background:var(--bench)}button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button.big{background:var(--r);border-color:var(--r);color:#fff;font-size:22px;padding:12px 32px}
+button.pri{background:var(--b);border-color:var(--b);color:#fff}
+button[aria-pressed="true"],button.on{background:var(--ink);color:var(--panel)}
+#say{font-size:19px;min-height:84px;border-left:6px solid var(--b)}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dash div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.dash small{display:block;color:var(--mut);font-size:13px}
+.dash b{font-size:22px;font-variant-numeric:tabular-nums}
+.c-g b{color:var(--g)}.c-r b{color:var(--r)}.c-b b{color:var(--b)}.c-y b{color:var(--y)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hide{display:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
+.formula{font:700 34px Georgia,serif;text-align:center;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{border-color:var(--g)!important;background:color-mix(in srgb,var(--g) 22%,var(--panel))!important;color:var(--ink)!important}
+.no{border-color:var(--r)!important;background:color-mix(in srgb,var(--r) 22%,var(--panel))!important;color:var(--ink)!important}
+.bar{height:16px;border-radius:8px;background:var(--r);transition:width .3s}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+@media(min-width:900px){main{grid-template-columns:3fr 2fr}.wide{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Spring Force Lab</h1>
+<p>Grab the yellow handle. Pull it, push it, then let go.</p>
+</header>
+<main>
+<section class="wide card" aria-label="Spring experiment">
+<div id="stage">
+<svg id="svg" viewBox="0 0 900 360" role="img" aria-label="A spring attached to a wall with a draggable end">
+<defs>
+<marker id="mg" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--g)"/></marker>
+<marker id="mr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--r)"/></marker>
+<marker id="mb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--b)"/></marker>
+</defs>
+<rect x="0" y="238" width="900" height="122" fill="var(--bench)" opacity=".0"/>
+<rect x="30" y="70" width="22" height="170" fill="var(--mut)"/>
+<path d="M30 80h-0M52 80l-14 14M52 100l-14 14M52 120l-14 14M52 140l-14 14M52 160l-14 14M52 180l-14 14M52 200l-14 14M52 220l-14 14" stroke="var(--bg)" stroke-width="3"/>
+<text x="41" y="262" text-anchor="middle" font-size="14">Wall</text>
+<line id="natL" x1="0" x2="0" y1="52" y2="300" stroke="var(--y)" stroke-width="3" stroke-dasharray="8 6"/>
+<text id="natT" y="44" text-anchor="middle" font-size="16" font-weight="700">Natural Position</text>
+<path id="coil" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="ruler"></g>
+<line id="dispA" y1="288" y2="288" stroke="var(--b)" stroke-width="5" marker-end="url(#mb)"/>
+<text id="dispT" y="282" text-anchor="middle" font-size="16" font-weight="700" fill="var(--b)" style="fill:var(--b)"></text>
+<g id="end" style="cursor:grab">
+<rect id="blk" y="126" width="26" height="68" rx="6" fill="var(--y)" stroke="var(--ink)" stroke-width="3"/>
+<circle id="hit" cy="160" r="46" fill="transparent"/>
+</g>
+<line id="fa" stroke="var(--g)" stroke-width="9" marker-end="url(#mg)" opacity="0"/>
+<text id="fat" font-size="15" font-weight="700" style="fill:var(--g)" opacity="0">Applied Force</text>
+<line id="fr" stroke="var(--r)" stroke-width="9" marker-end="url(#mr)" opacity="0"/>
+<text id="frt" font-size="15" font-weight="700" style="fill:var(--r)" opacity="0">Spring Force / Restoring Force</text>
+</svg>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="big" id="rel">RELEASE</button>
+<button id="hold">Hold at 6 cm</button>
+<button id="rst">Reset</button>
+<span style="color:var(--mut)">Tip: drag the yellow handle left or right.</span>
+</div>
+</section>
+
+<section class="card c-y" aria-label="Explanation"><h2>What is happening?</h2><div id="say" class="card"></div></section>
+
+<section class="card" aria-label="Live data"><h2>Live data</h2>
+<div class="dash">
+<div class="c-g"><small>Applied Force (N)</small><b id="dFa">0.00</b></div>
+<div class="c-r"><small>Restoring Force (N)</small><b id="dFr">0.00</b></div>
+<div class="c-y"><small>Initial Position (cm)</small><b id="dI">0.0</b></div>
+<div class="c-y"><small>Final Position (cm)</small><b id="dF">0.0</b></div>
+<div class="c-b"><small>Displacement (cm)</small><b id="dX">0.0</b></div>
+<div class="c-y"><small>Spring Length (cm)</small><b id="dL">20.0</b></div>
+<div><small>Spring Constant (N/m)</small><b>20</b></div>
+</div>
+<p style="color:var(--mut);font-size:14px;margin:8px 0 0">Positions are measured on the ruler from the natural position (0 cm). Natural length is 20 cm. Hooke's Law holds only within the spring's elastic limit (here, up to ±10 cm).</p>
+</section>
+
+<section class="wide card" aria-label="Lessons"><h2>Learn step by step</h2>
+<div class="tabs" id="stageTabs"></div>
+<div id="lesson"></div>
+<div class="row" style="margin-top:10px"><button id="prev">Back</button><button class="pri" id="next">Next</button></div>
+</section>
+
+<section class="wide card" aria-label="Experiments"><h2>Experiments</h2>
+<div class="tabs" id="expTabs">
+<button data-e="1" aria-pressed="true">1. Pull the spring</button>
+<button data-e="2" aria-pressed="false">2. Compress the spring</button>
+<button data-e="3" aria-pressed="false">3. Compare two displacements</button>
+</div>
+<div id="expBody"></div>
+</section>
+
+<section class="wide card" aria-label="Quiz"><h2>Knowledge check</h2><div id="quiz"></div></section>
+</main>
+<script>
+(function(){
+var K=20,L0=20,MAXX=10,PX=22,WALL=52,NAT=WALL+L0*PX/1; // natural end x (svg) = wall + 20cm*PX
+var natX=WALL+L0*PX/2; // 20cm drawn at PX/2 per cm -> use scale below
+var S=11; // svg px per cm
+natX=WALL+L0*S+0; // natural free-end x
+var x=0,target=0,dragging=false,hold=false,vel=0,released=false,stageIdx=0,exp=1;
+var $=function(i){return document.getElementById(i)};
+var svg=$('svg');
+function cmToX(c){return natX+c*S}
+// ruler
+var rg='';rg+='<line x1="'+cmToX(-MAXX-1)+'" x2="'+cmToX(MAXX+1)+'" y1="312" y2="312" stroke="var(--ink)" stroke-width="2"/>';
+for(var c=-MAXX;c<=MAXX;c++){var h=c%5==0?14:8;rg+='<line x1="'+cmToX(c)+'" x2="'+cmToX(c)+'" y1="312" y2="'+(312+h)+'" stroke="var(--ink)" stroke-width="2"/>';if(c%5==0)rg+='<text x="'+cmToX(c)+'" y="345" text-anchor="middle" font-size="14">'+c+'</text>'}
+rg+='<text x="'+(cmToX(MAXX+1)+4)+'" y="318" font-size="13">cm</text>';
+$('ruler').innerHTML=rg;
+$('natL').setAttribute('x1',natX);$('natL').setAttribute('x2',natX);$('natT').setAttribute('x',natX);
+$('end').setAttribute('transform','translate(0,0)');
+function coilPath(endX){
+ var x0=WALL,y=160,n=12,amp=30,len=endX-x0-14,p='M'+x0+' '+y+' L'+(x0+14)+' '+y;
+ var a=x0+14,b=endX-14,step=(b-a)/n;
+ for(var i=0;i<n;i++){var xm=a+step*(i+.5);p+=' L'+xm+' '+(i%2?y+amp:y-amp)}
+ p+=' L'+b+' '+y+' L'+endX+' '+y;return p}
+function arrow(id,tid,x1,x2,y,txt,tx,ty,anchor){
+ var l=$(id),t=$(tid);
+ if(Math.abs(x2-x1)<2){l.setAttribute('opacity',0);t.setAttribute('opacity',0);return}
+ l.setAttribute('x1',x1);l.setAttribute('x2',x2);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('opacity',1);
+ t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',anchor||'middle');t.setAttribute('opacity',1)}
+function fmt(v,d){var s=v.toFixed(d||1);return s==='-0.0'?'0.0':(s==='-0.00'?'0.00':s)}
+function render(){
+ var ex=cmToX(x),F=-K*(x/100),Fa=-F,sc=60; // arrow px per N ... 0.2N/cm -> 2 N max
+ $('coil').setAttribute('d',coilPath(ex));
+ $('blk').setAttribute('x',ex);$('hit').setAttribute('cx',ex+13);
+ var xs=ex+13;
+ var aMag=Math.min(Math.abs(Fa)*80,170);
+ var dir=x>0?1:-1;
+ if(Math.abs(x)<0.05){arrow('fa','fat',0,0,0);arrow('fr','frt',0,0,0)}
+ else{
+  var ay=104,ry=216;
+  arrow('fa','fat',xs,xs+dir*aMag,ay,'',xs+dir*aMag/2,ay-14);
+  $('fat').textContent=hold||dragging?'Applied Force':'Applied Force (stops when you let go)';
+  if(!hold&&!dragging&&released){$('fa').setAttribute('opacity',0);$('fat').setAttribute('opacity',0)}
+  arrow('fr','frt',xs,xs-dir*aMag,ry,'',xs-dir*aMag/2,ry+22)}
+ // displacement arrow
+ if(Math.abs(x)>=0.05){var d=$('dispA');d.setAttribute('x1',natX);d.setAttribute('x2',ex);d.setAttribute('opacity',1);
+  $('dispT').setAttribute('x',(natX+ex)/2);$('dispT').textContent='Displacement '+fmt(x)+' cm';$('dispT').setAttribute('opacity',1)}
+ else{$('dispA').setAttribute('opacity',0);$('dispT').setAttribute('opacity',0)}
+ var pulling=dragging||hold;
+ $('dFa').textContent=fmt(pulling?Fa:0,2);
+ $('dFr').textContent=fmt(F,2);
+ $('dI').textContent='0.0';$('dF').textContent=fmt(x);$('dX').textContent=fmt(x);$('dL').textContent=fmt(L0+x);
+ explain()}
+var lastMsg='';
+function explain(){
+ var ax=Math.abs(x),m;
+ if(ax<0.05)m=released?'The spring is back at its natural position. It stops because the pulls are balanced.':'The spring is resting at its natural position. Nothing is pulling or pushing it.';
+ else if(dragging||hold){
+  if(x>0)m='You are pulling the spring to the right. It becomes longer. It has moved '+fmt(ax)+' cm from its natural position. You apply force to the right. The spring pulls back to the left with a restoring force of '+fmt(K*ax/100,2)+' N.';
+  else m='You are pushing the spring to the left. It becomes shorter. It has moved '+fmt(ax)+' cm from its natural position. You apply force to the left. The spring pushes back to the right with a restoring force of '+fmt(K*ax/100,2)+' N.'}
+ else m='You let go. The spring has no hand holding it, so its restoring force pulls it '+(x>0?'left':'right')+' towards the natural position. It is still '+fmt(ax)+' cm away.';
+ if(m!==lastMsg){$('say').textContent=m;lastMsg=m}}
+// pointer
+function px(e){var r=svg.getBoundingClientRect();return (e.clientX-r.left)*900/r.width}
+function clampX(c){return Math.max(-MAXX,Math.min(MAXX,c))}
+var grabOff=0;
+$('end').addEventListener('pointerdown',function(e){dragging=true;hold=false;released=false;vel=0;grabOff=px(e)-(cmToX(x)+13);$('end').setPointerCapture&&e.target.setPointerCapture(e.pointerId);$('end').style.cursor='grabbing';e.preventDefault()});
+svg.addEventListener('pointermove',function(e){if(!dragging)return;x=clampX((px(e)-grabOff-13-natX)/S);render()});
+function up(){if(!dragging)return;dragging=false;$('end').style.cursor='grab';render()}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+// keyboard fallback
+document.addEventListener('keydown',function(e){if(e.target.tagName==='BUTTON')return;if(e.key==='ArrowRight'){x=clampX(x+.5);hold=true;render()}if(e.key==='ArrowLeft'){x=clampX(x-.5);hold=true;render()}});
+// physics (damped return): m=0.5kg, c small
+var m=0.5,cdamp=1.4,raf=null,tprev=0;
+function step(t){
+ var dt=Math.min((t-tprev)/1000,.03);tprev=t;
+ if(!dragging&&!hold&&(Math.abs(x)>0.02||Math.abs(vel)>0.02)){
+  var xm=x/100,a=(-K*xm-cdamp*vel/100)/m; // vel in cm/s, convert
+  vel+=a*100*dt;x+=vel*dt;
+  if(Math.abs(x)<.02&&Math.abs(vel)<.3){x=0;vel=0}
+  render()}
+ raf=requestAnimationFrame(step)}
+$('rel').onclick=function(){if(Math.abs(x)<.05){$('say').textContent='Pull or push the spring first, then press RELEASE.';lastMsg='';return}dragging=false;hold=false;released=true;vel=0;lastMsg='';render();$('say').textContent='The spring returns towards its original position because of its restoring force.';lastMsg=$('say').textContent;};
+$('rst').onclick=function(){dragging=false;hold=false;released=false;x=0;vel=0;lastMsg='';render()};
+$('hold').onclick=function(){dragging=false;released=false;hold=true;vel=0;x=6;lastMsg='';render()};
+// Lessons
+var stages=[
+['1. Meet the spring','<b>What is a spring?</b> A spring is a coil of metal. You can stretch it or squeeze it.<br><b>What is the natural position?</b> It is where the spring rests when nothing pushes or pulls it. The yellow dashed line marks it.<br><b>Why is it elastic?</b> An elastic object goes back to its shape after you let go. Try it: pull the handle, then press RELEASE.'],
+['2. Applying force','<b>What is force?</b> A force is a push or a pull.<br>When you pull the spring to the right, you apply force to the right. Green arrow = your force. The longer the arrow, the stronger the force.<br>Now drag the handle right, then left. Which way is your force pointing each time?'],
+['3. Displacement','<b>Displacement</b> tells us how far and in which direction something moves from where it started.<br>Here the start is 0 cm (the natural position). Pull right to get a positive displacement. Push left to get a negative one. The blue arrow shows it. Look at the live data: Displacement = Final Position - Initial Position.'],
+['4. Restoring force','The spring does not like being stretched or squeezed. It pulls or pushes back.<br>This is the <span style="color:var(--r)"><b>restoring force</b></span> (red arrow). It always points <b>opposite</b> to the displacement. It tries to restore the spring to its natural position.<br>Pull right, and the red arrow points left. Push left, and it points right.'],
+['5. Release','Press the big <b>RELEASE</b> button.<br>The spring springs back towards its natural position. It swings a little and settles, because friction slowly removes energy (this is a simplified damped return).<br>Your hand stopped pulling, so only the spring force is left.'],
+['6. Hooke\'s Law','<div class="formula">F = -k x</div><b>F</b> is the restoring force in newtons (N), the spring\'s push or pull.<br><b>k</b> is the spring constant in N/m. It tells how stiff the spring is. Here k = 20 N/m.<br><b>x</b> is the displacement in <u>metres</u> (so 5 cm = 0.05 m).<br>The minus sign means the force points opposite to the displacement.<br>More displacement means more force, as long as the spring stays within its <b>elastic limit</b>. When you hold the spring still, your applied force equals the restoring force in size, but points the other way.<br>Example: x = 0.05 m gives F = -20 x 0.05 = -1.00 N.']];
+function showStage(){
+ var t=$('stageTabs');t.innerHTML='';
+ stages.forEach(function(s,i){var b=document.createElement('button');b.textContent=s[0];b.setAttribute('aria-pressed',i===stageIdx);b.onclick=function(){stageIdx=i;showStage()};t.appendChild(b)});
+ $('lesson').innerHTML=stages[stageIdx][1];
+ $('prev').disabled=stageIdx===0;$('next').textContent=stageIdx===stages.length-1?'Start experiments':'Next';}
+$('prev').onclick=function(){if(stageIdx>0){stageIdx--;showStage()}};
+$('next').onclick=function(){if(stageIdx<stages.length-1){stageIdx++;showStage()}else{$('expTabs').scrollIntoView({behavior:'smooth'})}};
+// Experiments
+var cmp={a:2,b:4};
+function setX(v){dragging=false;released=false;hold=true;vel=0;x=v;lastMsg='';render()}
+function expRender(){
+ var h='',i;
+ [].forEach.call($('expTabs').children,function(b){b.setAttribute('aria-pressed',+b.dataset.e===exp)});
+ if(exp===1){
+  h='<p>Stretch the spring by each distance. The spring holds there so you can read the force.</p><div class="row">';
+  [2,4,6,8].forEach(function(v){h+='<button data-v="'+v+'">Stretch '+v+' cm</button>'});
+  h+='</div><table><tr><th>Stretch</th><th>x (m)</th><th>Restoring force F = -kx</th></tr>';
+  [2,4,6,8].forEach(function(v){h+='<tr><td>'+v+' cm</td><td>'+(v/100).toFixed(2)+'</td><td>'+(-K*v/100).toFixed(2)+' N (left)</td></tr>'});
+  h+='</table><p>Pattern: each extra 2 cm adds 0.40 N. Force grows in step with stretch.</p>'}
+ else if(exp===2){
+  h='<p>Squeeze the spring. Watch the red arrow: it now points to the right.</p><div class="row">';
+  [-2,-4,-6,-8].forEach(function(v){h+='<button data-v="'+v+'">Compress '+(-v)+' cm</button>'});
+  h+='</div><table><tr><th>Compression</th><th>x (m)</th><th>Restoring force F = -kx</th></tr>';
+  [-2,-4,-6,-8].forEach(function(v){h+='<tr><td>'+(-v)+' cm</td><td>'+(v/100).toFixed(2)+'</td><td>+'+(-K*v/100).toFixed(2)+' N (right)</td></tr>'});
+  h+='</table><p>Compression gives a negative x, so F = -kx is positive: the spring pushes back to the right.</p>'}
+ else{
+  h='<p>Pick two displacements and compare.</p><div class="row"><label>First: <select id="ca">';
+  [1,2,3,4,5,6,8,10].forEach(function(v){h+='<option value="'+v+'"'+(v==cmp.a?' selected':'')+'>'+v+' cm</option>'});
+  h+='</select></label><label>Second: <select id="cb">';
+  [1,2,3,4,5,6,8,10].forEach(function(v){h+='<option value="'+v+'"'+(v==cmp.b?' selected':'')+'>'+v+' cm</option>'});
+  h+='</select></label></div>';
+  var fa=K*cmp.a/100,fb=K*cmp.b/100;
+  h+='<div style="margin-top:10px"><div>'+cmp.a+' cm: '+fa.toFixed(2)+' N<div class="bar" style="width:'+fa/2*100+'%"></div></div><div style="margin-top:8px">'+cmp.b+' cm: '+fb.toFixed(2)+' N<div class="bar" style="width:'+fb/2*100+'%"></div></div></div>';
+  var ratio=cmp.b/cmp.a;
+  h+='<p><b>What happens to the restoring force when displacement doubles?</b><br>It doubles too. '+(Math.abs(ratio-2)<.001?'Here, '+cmp.b+' cm is exactly 2 times '+cmp.a+' cm, and '+fb.toFixed(2)+' N is exactly 2 times '+fa.toFixed(2)+' N.':'Here, the second displacement is '+ratio.toFixed(2)+' times the first, and the force is also '+(fb/fa).toFixed(2)+' times. Try 2 cm and 4 cm to see doubling.')+'</p>'}
+ $('expBody').innerHTML=h;
+ [].forEach.call($('expBody').querySelectorAll('button[data-v]'),function(b){b.onclick=function(){setX(+b.dataset.v);$('stage').scrollIntoView({behavior:'smooth',block:'center'})}});
+ if(exp===3){$('ca').onchange=function(){cmp.a=+this.value;expRender()};$('cb').onchange=function(){cmp.b=+this.value;expRender()}}}
+[].forEach.call($('expTabs').children,function(b){b.onclick=function(){exp=+b.dataset.e;expRender()}});
+// Quiz
+var Q=[
+['What is force?',['A push or a pull','How far something moves','How heavy something is','The colour of a spring'],0,'A force is a push or a pull. It can change how an object moves or its shape.'],
+['What is displacement?',['The total path walked','How far and in which direction an object is from its starting position','The speed of the object','The mass of the object'],1,'Displacement includes both distance and direction from the original position.'],
+['What happens when a spring is stretched?',['It gets longer and pulls back','It gets shorter','It disappears','Nothing happens'],0,'The spring gets longer and produces a restoring force that pulls back.'],
+['Which direction does the restoring force act?',['Same as the displacement','Opposite to the displacement','Straight up','It has no direction'],1,'The restoring force points opposite to displacement, towards the natural position.'],
+['What happens to the spring force when displacement increases (within the elastic limit)?',['It decreases','It stays the same','It increases','It becomes zero'],2,'Hooke\'s Law, F = -kx: more displacement means more restoring force.']];
+var qi=0,score=0,answered=false;
+function quizRender(){
+ var el=$('quiz');
+ if(qi>=Q.length){var msg=score===5?'Perfect! You understand springs.':score>=3?'Good work. Review the stages and try again.':'Keep practising. Go back to the lesson and experiments.';
+  el.innerHTML='<h3>Your score: '+score+' / 5</h3><p>'+msg+'</p><button class="pri" id="qr">Restart quiz</button>';$('qr').onclick=function(){qi=0;score=0;quizRender()};return}
+ var q=Q[qi],h='<p>Score: <b>'+score+'</b> &nbsp; Question '+(qi+1)+' of 5</p><p><b>'+q[0]+'</b></p>';
+ q[1].forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+o+'</button>'});
+ h+='<div id="fb" role="status" style="margin:8px 0;min-height:48px"></div><div class="row"><button class="pri hide" id="qn">'+(qi===4?'See score':'Next question')+'</button><button id="qr2">Restart quiz</button></div>';
+ el.innerHTML=h;answered=false;
+ [].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){
+  if(answered)return;answered=true;var i=+b.dataset.i;
+  [].forEach.call(el.querySelectorAll('.opt'),function(o){o.disabled=true;if(+o.dataset.i===q[2])o.classList.add('ok')});
+  if(i===q[2]){score++;$('fb').innerHTML='<b style="color:var(--g)">Correct!</b> '+q[3]}
+  else{b.classList.add('no');$('fb').innerHTML='<b style="color:var(--r)">Not quite.</b> '+q[3]}
+  $('qn').classList.remove('hide')}});
+ $('qn').onclick=function(){qi++;quizRender()};$('qr2').onclick=function(){qi=0;score=0;quizRender()}}
+showStage();expRender();quizRender();render();requestAnimationFrame(function(t){tprev=t;raf=requestAnimationFrame(step)});
+})();
+</script>
+</body>
+</html>
